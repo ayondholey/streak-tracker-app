@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Streak Tracker — Build a Habit{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Build a streak. Stay consistent.</h1>
+    <p>Track what you're learning. One day at a time. Get a shareable link.</p>
+</div>
+
+<div class="card">
+    <form method="post" action="/trackers">
+        <div class="form-group">
+            <label for="topic">What are you learning?</label>
+            <input type="text" id="topic" name="topic" placeholder="e.g., Learning Spanish, Python daily, Gym" required maxlength="100" autocomplete="off">
+        </div>
+        <button type="submit" class="btn">Create my tracker</button>
+    </form>
+    <p class="hint">No login required. Just a shareable link. One entry per day.</p>
+</div>
+
+{% if trackers %}
+<div class="card">
+    <h2>Your trackers</h2>
+    <ul class="tracker-list">
+        {% for tracker in trackers %}
+        <li><a href="/u/{{ tracker.slug }}">{{ tracker.topic }}</a></li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+{% endblock %}

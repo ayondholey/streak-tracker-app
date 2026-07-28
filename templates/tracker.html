@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}{{ topic }} - Streak Tracker{% endblock %}
+
+{% block content %}
+<div class="header">
+    <div>
+        <h1>{{ topic }}</h1>
+        <p class="topic-title">Slug: <strong>{{ slug }}</strong></p>
+    </div>
+    <a href="/" class="nav-link">← New Tracker</a>
+</div>
+
+<div class="card">
+    <h2>Your Streak</h2>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value"><span class="streak-fire">🔥</span>{{ current_streak }}</div>
+            <div class="stat-label">Current Streak</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ longest_streak }}</div>
+            <div class="stat-label">Longest Streak</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ total_entries }}</div>
+            <div class="stat-label">Total Entries</div>
+        </div>
+    </div>
+
+    <form method="post" action="/u/{{ slug }}/log" class="check-form" style="text-align: center;">
+        {% if can_log %}
+            <button type="submit" class="btn check-btn">Log today</button>
+        {% else %}
+            <button type="submit" class="btn btn-secondary check-btn" disabled>✓ Logged today</button>
+        {% endif %}
+    </form>
+</div>
+
+<div class="card">
+    <h2>90-Day Activity Heatmap</h2>
+    <p style="color: #64748b; margin-bottom: 1rem;">One square = one day. Darker = logged. Hover for date.</p>
+    
+    <div class="legend">
+        <span>Less</span>
+        <div class="legend-box legend-less"></div>
+        <div class="legend-box" style="background: #c6f6d5;"></div>
+        <div class="legend-box" style="background: #86efac;"></div>
+        <div class="legend-box" style="background: #4ade80;"></div>
+        <div class="legend-box" style="background: #22c55e;"></div>
+        <div class="legend-box legend-more"></div>
+        <span>More</span>
+    </div>
+
+    <div class="heatmap" id="heatmap">
+        <div class="heatmap-week-label">Mon</div>
+        <div class="heatmap-week-label">Tue</div>
+        <div class="heatmap-week-label">Wed</div>
+        <div class="heatmap-week-label">Thu</div>
+        <div class="heatmap-week-label">Fri</div>
+        <div class="heatmap-week-label">Sat</div>
+        <div class="heatmap-week-label">Sun</div>
+        {% for day_iso, count, is_today in heatmap %}
+            <div class="heatmap-cell 
+                {% if count == 0 %}level-0{% elif count == 1 %}level-1{% endif %}
+                {% if is_today %}today{% endif %}" 
+                 title="{{ day_iso }}{% if count %}: logged{% else %}: no entry{% endif %}"
+                 data-date="{{ day_iso }}"
+                 data-count="{{ count }}">
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="card">
+    <h2>Share your tracker</h2>
+    <p>Send this link to anyone. They can view your progress (read-only).</p>
+    <div class="slug-display">
+        <input type="url" value="{{ request.url_for('view_tracker', slug=slug) }}" readonly onclick="this.select()">
+    </div>
+</div>
+{% endblock %}
