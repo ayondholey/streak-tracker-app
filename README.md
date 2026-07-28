@@ -1,5 +1,7 @@
 # Streak Tracker
 
+**Live demo:** https://streak-tracker-app-production.up.railway.app/
+
 A tiny FastAPI app to track daily habits with streaks and a 90-day heatmap. Built for a take-home assignment.
 
 ## What it does
